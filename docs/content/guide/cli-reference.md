@@ -230,6 +230,8 @@ tracey skill install [--claude] [--codex]
 
 Installs for both by default if neither flag is given.
 
+For GitHub Copilot, use `scripts/install-copilot-tracey.sh`; see [AI Integration](ai-integration.md#github-copilot).
+
 ## Shell completions
 
 Generate shell completion scripts:

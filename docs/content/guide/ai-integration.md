@@ -27,6 +27,21 @@ Manual commands are still available:
 - `tracey mcp register` - register MCP only
 - `tracey skill install` - install/reinstall the bundled skill only
 
+## GitHub Copilot
+
+`tracey ai` and `tracey skill install` currently target Claude Code and Codex CLI only. Use `scripts/install-copilot-tracey.sh` from a checkout of this repository to install the bundled skill and register Tracey as a Copilot CLI MCP server.
+
+The script has a read-only `check` mode and an `install` mode:
+
+```bash
+scripts/install-copilot-tracey.sh check
+scripts/install-copilot-tracey.sh install
+```
+
+The script checks that `tracey` and `copilot` are on `PATH`. It installs the skill under `~/.copilot/skills/tracey/` (or `$COPILOT_HOME/skills/tracey/` when `COPILOT_HOME` is set), and runs `copilot mcp add tracey -- tracey mcp` only when no server named `tracey` is registered. Existing skill content that is modified or not managed by the script is preserved and reported instead of overwritten; an existing MCP entry is also left unchanged.
+
+Set `TRACEY_COPILOT_SKILL_DIR` to use a different skill directory. After upgrading Tracey, run the installer again to refresh an outdated managed copy. See [GitHub Copilot agent skills](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) for Copilot's personal skill locations and discovery behavior.
+
 ## Available tools
 
 | Tool | Purpose |
